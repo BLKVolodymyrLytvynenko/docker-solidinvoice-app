@@ -1,0 +1,24 @@
+tax:
+    rates:
+        title: 'Tax Rates'
+        add: 'Add Tax Rate'
+        save: Save
+        explanation: |
+            <b>Inclusive</b>: The Tax is already included in the item price<br />
+            <b>Exclusive</b>: Tax is calculated on top of the item price
+        type:
+            select: Select
+    inclusive: Inclusive
+    exclusive: Exclusive
+    grid:
+        actions:
+            edit: Edit
+    form:
+      input:
+        validate: Validate
+    vat_number: 'Vat Number:'
+
+inclusive: Inclusive
+exclusive: Exclusive
+rate: Rate
+type: Type
