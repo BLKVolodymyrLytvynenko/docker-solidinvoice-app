@@ -1,12 +1,16 @@
 services:
   db:
     image: "mysql:8.0"
+    ports:
+      - "3306:3306"
     volumes:
-      - db_data:/var/lib/mysql
+      - ./db_data:/var/lib/mysql
     restart: always
     environment:
+      MYSQL_USER: solidinvoice
+      MYSQL_PASSWORD: solidinvoice
       MYSQL_DATABASE: solidinvoice
-      MYSQL_ALLOW_EMPTY_PASSWORD: 1
+      # MYSQL_ALLOW_EMPTY_PASSWORD: 1
   app:
     image: "solidinvoice/solidinvoice:latest"
     depends_on:
@@ -15,7 +19,7 @@ services:
       - "8765:8765"
     restart: always
     volumes:
-      - app_data:/etc/solidinvoice
+      - ./app_data:/etc/solidinvoice
 
 volumes:
   db_data: {}

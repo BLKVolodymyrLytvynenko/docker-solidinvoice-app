@@ -1,6 +1,87 @@
-<div>
-docker-solidinvoice-app
-</div>
+
+### docker-solidinvoice-app (start)
+
+---
+
+---
+
+### Establishing dependencies:
+
+#### 1) Go into work directory 
+
+```
+
+cd /Users/volodymyrlytvynenko/Documents/docker-SolidInvoice-app
+
+```
+#### 2) Composer dependencies (PHP 8.3 required)
+
+```
+
+composer install --no-interaction --prefer-dist
+
+```
+#### 3) Node/Bun dependencies and front-end development
+
+```
+
+bun install --no-progress
+bun run dev
+# or, to monitor changes to styles/scripts during development:
+# bun run watch
+
+```
+### Database preparation (SQLite by default — recommended for local start):
+
+#### 4) Create a directory for SQLite if it does not exist
+
+```
+
+mkdir -p config/env/db
+
+```
+
+#### 5) Start migrations
+
+```
+
+php bin/console doctrine:migrations:migrate --no-interaction
+
+```
+
+### Starting the web server:
+
+#### 6a) PHP built-in server
+
+```
+
+php -S 127.0.0.1:8000 -t public
+
+```
+
+or 
+
+#### 6b) Symfony Local Web Server (if symfony-cli is installed)
+
+```
+
+ symfony server:start --no-tls
+
+```
+
+### SQLite
+
+```
+
+
+```
+
+---
+
+---
+
+### docker-solidinvoice-app (end)
+
 
 <h1 align="center">SolidInvoice</h1>
 
